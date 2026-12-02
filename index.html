@@ -94,9 +94,9 @@
   section{padding:110px 0}
 
   /* ===== About：画像＋白カード ===== */
-  .about .inner{display:grid;grid-template-columns:1fr 1fr;align-items:center}
-  .about-img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}
-  .about .card{background:var(--white);padding:56px 50px 38px;margin-left:-40px;margin-top:-80px;position:relative;z-index:1}
+  .about .inner{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+  .about-img{display:block;width:100%;height:auto}
+  .about .card{background:var(--white);padding:56px 50px 38px}
   .about .card p{margin-bottom:18px}
   .about .card p:last-child{margin-bottom:0}
 
@@ -126,7 +126,7 @@
     section{padding:72px 0}
     h2{font-size:24px}
     .about .inner{grid-template-columns:1fr;gap:32px}
-    .about .card{margin:-40px 16px 0;padding:36px 24px 32px}
+    .about .card{padding:0}
     .f-top{grid-template-columns:1fr}
     .f-bottom{flex-direction:column;gap:14px}
   }
