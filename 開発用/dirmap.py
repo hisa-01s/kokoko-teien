@@ -1,6 +1,6 @@
 import csv, os, re, html, glob, datetime, sys
 ROOT = r"C:/Users/user/OneDrive/デスクトップ/heal-place"
-SRC = f"{ROOT}/開発用/ディレクトリマップ更新/directory-map_20261206_1118_KW.csv"
+SRC = f"{ROOT}/開発用/ディレクトリマップ/directory-map_20261206_1118_KW.csv"
 BASE = "https://heal-place.com/"
 N = {1:"1",2:"2",3:"３",4:"４",5:"５",6:"６"}
 H2KEYS = [f"h2：{N[n]}つ目画像" for n in range(1,7)]
@@ -98,7 +98,7 @@ for u in sorted(live - seen):
     out.append({"URL": u, "index": "", "KW": chr(10).join(k for k, v in kws), "vol": chr(10).join(v for k, v in kws), **info(u)})
 
 stamp = datetime.datetime.now().strftime("%Y%m%d_%H%M")
-dst = f"{ROOT}/開発用/ディレクトリマップ更新/directory-map_{stamp}_KW.csv"
+dst = f"{ROOT}/開発用/ディレクトリマップ/directory-map_{stamp}_KW.csv"
 with open(dst, "w", encoding="utf-8-sig", newline="") as f:
     w = csv.DictWriter(f, FIELDS, extrasaction="ignore"); w.writeheader(); w.writerows(out)
 print(dst, len(out)); print("\n".join(notes))
