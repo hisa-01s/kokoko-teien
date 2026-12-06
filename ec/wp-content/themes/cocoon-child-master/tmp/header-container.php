@@ -5,12 +5,6 @@ if ( !defined( 'ABSPATH' ) ) exit; ?>
   <header class="hp-header">
     <div class="hp-header-in">
       <a href="/" class="hp-logo"><img src="/asset/image/logo-mark.webp" alt="" width="46" height="46"><b>ココロノ庭園</b></a>
-      <nav class="hp-gnav">
-        <ul>
-          <li><a href="/">ホーム</a></li>
-          <li><a href="/column/">コラム</a></li>
-        </ul>
-      </nav>
       <div class="hp-icons">
         <a href="https://heal-place.com/ec/my-account/"><img src="/asset/image/account.svg" alt="" width="22" height="22"><span>マイアカウント</span></a>
         <a href="https://heal-place.com/ec/cart/"><img src="/asset/image/cart.svg" alt="" width="22" height="22"><b class="hp-cart-count" hidden></b><span>カート</span></a>
