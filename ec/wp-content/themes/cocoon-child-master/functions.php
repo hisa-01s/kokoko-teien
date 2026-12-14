@@ -56,9 +56,9 @@ add_filter('cocoon_part__tmp/breadcrumbs', function($content){
     .'</div>';
 }, 20);
 
-//マイアカウント（注文・ダウンロード・住所・アカウント詳細を含む）・お買い物カゴ・商品ページでは投稿日・更新日を表示しない
+//マイアカウント（注文・ダウンロード・住所・アカウント詳細を含む）・お買い物カゴ・支払い（注文完了を含む）・商品ページでは投稿日・更新日を表示しない
 add_filter('cocoon_part__tmp/date-tags', function($content){
-  if (function_exists('is_account_page') && (is_account_page() || is_cart() || is_product())) return '';
+  if (function_exists('is_account_page') && (is_account_page() || is_cart() || is_checkout() || is_product())) return '';
   return $content;
 });
 
@@ -162,6 +162,34 @@ add_action('woocommerce_after_add_to_cart_button', function(){
 });
 add_filter('woocommerce_add_to_cart_redirect', function($url){
   return empty($_GET['hp_buy_now']) ? $url : wc_get_checkout_url(); // phpcs:ignore WordPress.Security.NonceVerification
+});
+
+//お買い物カゴ：0円の商品の金額（単価・小計）を「¥0」でなく「無料」と出す
+//（ブロック版のお買い物カゴはPHPの価格フィルターが効かないので、表示された金額を書き換える。
+//  文字はReactが管理しているので、要素は差し替えず「0」の文字だけ書き換え、「¥」は隠す。描き直されたら書き換え直す）
+add_action('wp_footer', function(){
+  if (!function_exists('is_cart') || !is_cart()) return;
+  ?>
+<script>
+(function(){
+  function apply(){
+    document.querySelectorAll('.wc-block-cart-items__row .wc-block-components-formatted-money-amount bdi').forEach(function(bdi){
+      var symbol=bdi.querySelector('.wc-block-components-formatted-money-amount__currency-symbol');
+      var text=bdi.lastChild;
+      if(!symbol||!text||text.nodeType!==3)return;
+      if(text.nodeValue.trim()==='0'){
+        text.nodeValue='無料';
+        symbol.hidden=true;
+      }else if(text.nodeValue!=='無料'&&symbol.hidden){
+        symbol.hidden=false;
+      }
+    });
+  }
+  new MutationObserver(apply).observe(document.body,{childList:true,subtree:true,characterData:true});
+  apply();
+})();
+</script>
+  <?php
 });
 
 //マイアカウントからの新規登録を常に受け付ける（WooCommerceの設定がOFFでも登録フォームを使えるようにする）
