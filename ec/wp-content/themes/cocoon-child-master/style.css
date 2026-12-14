@@ -176,8 +176,8 @@ Version:    1.1.3
 .single-product .product_meta{margin-top:24px;color:rgba(18,18,18,.6);font-size:13px}
 /* 関連商品：写真・商品情報の回り込みを解除して下に置く（解除しないと見出しの線が写真の上を横切る） */
 .single-product section.related{clear:both;margin-top:48px}
-/* 前後の商品リンク：画像に重なる「Prev」「Next」のラベルを出さない */
-.single-product .pager-post-navi .prev-post-thumb::before,.single-product .pager-post-navi .next-post-thumb::before{display:none}
+/* 前後の商品リンク（Prev・Next）は出さない */
+.single-product #pager-post-navi{display:none}
 @media screen and (max-width: 768px){
   .hp-product-title{font-size:24px}
 }
