@@ -150,10 +150,14 @@ add_filter('woocommerce_product_single_add_to_cart_text', function(){
 add_action('woocommerce_after_add_to_cart_button', function(){
   global $product;
   if (!$product || !$product->is_type('simple')) return;
+  //価格が0円の商品は「今すぐもらう」にする（価格未入力の商品は「今すぐ購入」のまま）
+  $price = $product->get_price();
+  $label = ($price !== '' && (float)$price <= 0) ? '今すぐもらう' : '今すぐ購入';
   printf(
-    '<button type="submit" name="add-to-cart" value="%d" class="button hp-buy-now" formaction="%s">今すぐ購入</button>',
+    '<button type="submit" name="add-to-cart" value="%d" class="button hp-buy-now" formaction="%s">%s</button>',
     $product->get_id(),
-    esc_url(add_query_arg('hp_buy_now', '1', get_permalink($product->get_id())))
+    esc_url(add_query_arg('hp_buy_now', '1', get_permalink($product->get_id()))),
+    esc_html($label)
   );
 });
 add_filter('woocommerce_add_to_cart_redirect', function($url){
