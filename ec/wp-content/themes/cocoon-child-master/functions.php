@@ -107,6 +107,13 @@ add_action('woocommerce_single_product_summary', function(){
   echo '<h1 class="hp-product-title">'.esc_html(get_the_title()).'</h1>';
 }, 5);
 
+//価格が0円の商品は「¥0」でなく「無料」と出す（商品ページ・一覧・関連商品）。価格未入力の商品はそのまま
+add_filter('woocommerce_get_price_html', function($price_html, $product){
+  $max = $product->is_type('variable') ? $product->get_variation_price('max') : $product->get_price();
+  if ($max === '' || $max === null || (float)$max > 0) return $price_html;
+  return '<span class="woocommerce-Price-amount amount hp-price-free">無料</span>';
+}, 10, 2);
+
 //商品ページ：数量欄に見出しと－／＋ボタンを付ける（カートページの数量欄はそのまま）
 function hp_show_quantity_stepper(){
   global $product;
