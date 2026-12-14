@@ -164,16 +164,17 @@ add_filter('woocommerce_add_to_cart_redirect', function($url){
   return empty($_GET['hp_buy_now']) ? $url : wc_get_checkout_url(); // phpcs:ignore WordPress.Security.NonceVerification
 });
 
-//お買い物カゴ：0円の商品の金額（単価・小計）を「¥0」でなく「無料」と出す
-//（ブロック版のお買い物カゴはPHPの価格フィルターが効かないので、表示された金額を書き換える。
+//お買い物カゴ・支払い画面の注文概要：0円の商品の金額（単価・小計）を「¥0」でなく「無料」と出す
+//（小計・合計など商品以外の金額は「¥0」のまま。
+//  ブロック版のカート・支払い画面はPHPの価格フィルターが効かないので、表示された金額を書き換える。
 //  文字はReactが管理しているので、要素は差し替えず「0」の文字だけ書き換え、「¥」は隠す。描き直されたら書き換え直す）
 add_action('wp_footer', function(){
-  if (!function_exists('is_cart') || !is_cart()) return;
+  if (!function_exists('is_cart') || !(is_cart() || is_checkout())) return;
   ?>
 <script>
 (function(){
   function apply(){
-    document.querySelectorAll('.wc-block-cart-items__row .wc-block-components-formatted-money-amount bdi').forEach(function(bdi){
+    document.querySelectorAll('.wc-block-cart-items__row .wc-block-components-formatted-money-amount bdi, .wc-block-components-order-summary-item .wc-block-components-formatted-money-amount bdi').forEach(function(bdi){
       var symbol=bdi.querySelector('.wc-block-components-formatted-money-amount__currency-symbol');
       var text=bdi.lastChild;
       if(!symbol||!text||text.nodeType!==3)return;
