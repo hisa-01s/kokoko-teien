@@ -92,6 +92,9 @@ add_action('wp', function(){
   //説明タブも右カラムの中に入れる
   remove_action('woocommerce_after_single_product_summary', 'woocommerce_output_product_data_tabs', 10);
   add_action('woocommerce_single_product_summary', 'woocommerce_output_product_data_tabs', 60);
+  //関連商品は商品ブロックの外（写真・商品情報の下）に出す。中にあると追従する右カラムと重なる
+  remove_action('woocommerce_after_single_product_summary', 'woocommerce_output_related_products', 20);
+  add_action('woocommerce_after_single_product', 'woocommerce_output_related_products', 10);
 });
 
 //商品ページ：ギャラリーをスライドでなく一覧で出し、写真を左カラムに2列で並べる（列はstyle.css）
