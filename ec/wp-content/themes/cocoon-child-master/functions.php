@@ -176,19 +176,49 @@ function hp_only_japan($countries){
 add_filter('woocommerce_countries_allowed_countries', 'hp_only_japan');
 add_filter('woocommerce_countries_shipping_countries', 'hp_only_japan');
 
+//カートの中身が無料（価格0円）の商品だけかどうか
+function hp_cart_is_free_only(){
+  if (!function_exists('WC') || !WC()->cart || WC()->cart->is_empty()) return false;
+  foreach (WC()->cart->get_cart() as $item) {
+    $price = $item['data']->get_price();
+    if ($price === '' || (float)$price > 0) return false;
+  }
+  return true;
+}
+
+//無料の商品だけの注文は、注文を受け付ける時（Store API）にアカウント作成を必須にする
+//（画面を描く時には効かせない。効かせるとブロック版がチェック欄ごと消してしまうため。画面側は下のスクリプトで固定する）
+add_filter('woocommerce_checkout_registration_required', function($required){
+  if (defined('REST_REQUEST') && REST_REQUEST && hp_cart_is_free_only()) return true;
+  return $required;
+});
+
 //支払い画面：「アカウントを作成する」のチェックを最初から入れておく
 //（ブロック版の支払い画面はPHPのフィルターが効かないので、表示された時に一度だけクリックする。その後はお客様が外せる）
+//無料の商品だけの時は、チェックを外せないようにして「（作成必須）」と付ける
 add_action('wp_footer', function(){
   if (!function_exists('is_checkout') || !is_checkout() || is_user_logged_in()) return;
   ?>
 <script>
 (function(){
+  var freeOnly=<?php echo hp_cart_is_free_only() ? 'true' : 'false'; ?>;
+  var clicked=false;
   var observer=new MutationObserver(check);
   function check(){
     var box=document.querySelector('.wc-block-checkout__create-account input[type="checkbox"]');
     if(!box)return;
-    observer.disconnect();
-    if(!box.checked)box.click();
+    if(!clicked){
+      clicked=true;
+      if(!box.checked)box.click();
+    }
+    if(!freeOnly){observer.disconnect();return;}
+    //画面が描き直されても固定が外れないよう、監視は続ける
+    if(!box.checked){box.disabled=false;box.click();}
+    if(!box.disabled)box.disabled=true;
+    //文字はReactが管理しているので、要素を差し替えずに中の文字だけ書き足す
+    var label=box.closest('.wc-block-checkout__create-account').querySelector('.wc-block-components-checkbox__label');
+    var text=label&&label.firstChild;
+    if(text&&text.nodeType===3&&text.nodeValue.indexOf('(作成必須)')<0)text.nodeValue+='(作成必須)';
   }
   observer.observe(document.body,{childList:true,subtree:true});
   check();
