@@ -1,3 +1,10 @@
+# ===== /ec/ トップ → サイトトップへ 301 リダイレクト =====
+# ※ /ec/ 配下は WordPress の .htaccess が親（ルート）のルールより優先されるため、ここに記述する。
+# ※ 対象は /ec/ のトップのみ。/ec/wp-admin/ など配下のURLはそのまま動く。
+<IfModule mod_rewrite.c>
+RewriteEngine On
+RewriteRule ^$ https://heal-place.com/ [R=301,L]
+</IfModule>
 
 # BEGIN WordPress
 # "BEGIN WordPress" から "END WordPress" までのディレクティブ (行) は
