@@ -68,6 +68,22 @@ add_filter('get_toc_tag', function($html){
   return $html;
 });
 
+//お買い物カゴのページ名を「バッグの中身」と出す（見出し・パンくずリスト・ブラウザのタブ名）
+//管理画面の固定ページ名は「お買い物カゴ」のまま。URL（/ec/cart/）も変わらない
+add_filter('the_title', function($title, $id = 0){
+  if (is_admin() || !function_exists('wc_get_page_id')) return $title;
+  return ((int)$id === wc_get_page_id('cart')) ? 'バッグの中身' : $title;
+}, 10, 2);
+//お買い物カゴ右側の見出し「お買い物カゴの合計」を「バッグの合計」にする
+//（ブロック版はHTMLのdata-属性を見出しの設定値として読むので、data-contentで文言を渡す）
+add_filter('render_block_woocommerce/cart-order-summary-heading-block', function($html){
+  return preg_replace('/^(\s*<div)\b/', '$1 data-content="バッグの合計"', $html, 1);
+});
+//お買い物カゴのボタン「購入手続きに進む」を「レジに進む」にする（同じくdata-属性で文言を渡す）
+add_filter('render_block_woocommerce/proceed-to-checkout-block', function($html){
+  return preg_replace('/^(\s*<div)\b/', '$1 data-button-label="レジに進む"', $html, 1);
+});
+
 //商品ページの説明タブ見出し「説明」（h2）を表示しない
 add_filter('woocommerce_product_description_heading', '__return_empty_string');
 
@@ -143,9 +159,9 @@ document.addEventListener('click',function(e){
   <?php
 });
 
-//商品ページ：「カートに追加」の下に「今すぐ購入」ボタンを置き、押すとカートに入れてご注文手続きへ進む
+//商品ページ：「バッグに追加」の下に「今すぐ購入」ボタンを置き、押すとカートに入れてご注文手続きへ進む
 add_filter('woocommerce_product_single_add_to_cart_text', function(){
-  return 'カートに追加する';
+  return 'バッグに追加';
 });
 add_action('woocommerce_after_add_to_cart_button', function(){
   global $product;
@@ -163,6 +179,20 @@ add_action('woocommerce_after_add_to_cart_button', function(){
 add_filter('woocommerce_add_to_cart_redirect', function($url){
   return empty($_GET['hp_buy_now']) ? $url : wc_get_checkout_url(); // phpcs:ignore WordPress.Security.NonceVerification
 });
+
+//カートに入れた時のお知らせ：「お買い物カゴに追加しました」→「バッグに追加しました」、「お買い物カゴを表示」→「バッグの中身を表示」
+add_filter('wc_add_to_cart_message_html', function($message){
+  return str_replace(
+    array('お買い物カゴに追加しました', 'お買い物カゴを表示'),
+    array('バッグに追加しました', 'バッグの中身を表示'),
+    $message
+  );
+});
+//一覧・関連商品のボタンで追加した後に出るリンク「お買い物カゴを表示」も同じ文言にする
+add_filter('woocommerce_get_script_data', function($params, $handle){
+  if ('wc-add-to-cart' === $handle && is_array($params)) $params['i18n_view_cart'] = 'バッグの中身を表示';
+  return $params;
+}, 10, 2);
 
 //お買い物カゴ・支払い画面の注文概要：0円の商品の金額（単価・小計）を「¥0」でなく「無料」と出す
 //（小計・合計など商品以外の金額は「¥0」のまま。
