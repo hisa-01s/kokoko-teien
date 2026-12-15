@@ -68,11 +68,13 @@ add_filter('get_toc_tag', function($html){
   return $html;
 });
 
-//お買い物カゴのページ名を「バッグの中身」と出す（見出し・パンくずリスト・ブラウザのタブ名）
-//管理画面の固定ページ名は「お買い物カゴ」のまま。URL（/ec/cart/）も変わらない
+//お買い物カゴのページ名を「バッグの中身」、支払いのページ名を「レジ」と出す（見出し・パンくずリスト・ブラウザのタブ名）
+//管理画面の固定ページ名は「お買い物カゴ」「支払い」のまま。URL（/ec/cart/・/ec/checkout/）も変わらない
 add_filter('the_title', function($title, $id = 0){
   if (is_admin() || !function_exists('wc_get_page_id')) return $title;
-  return ((int)$id === wc_get_page_id('cart')) ? 'バッグの中身' : $title;
+  if ((int)$id === wc_get_page_id('cart')) return 'バッグの中身';
+  if ((int)$id === wc_get_page_id('checkout')) return 'レジ';
+  return $title;
 }, 10, 2);
 //お買い物カゴ右側の見出し「お買い物カゴの合計」を「バッグの合計」にする
 //（ブロック版はHTMLのdata-属性を見出しの設定値として読むので、data-contentで文言を渡す）
@@ -198,7 +200,7 @@ add_filter('woocommerce_get_script_data', function($params, $handle){
   return $params;
 }, 10, 2);
 
-//お買い物カゴ・支払い画面の注文概要：0円の商品の金額（単価・小計）を「¥0」でなく「無料」と出す
+//お買い物カゴ・支払い画面の注文概要：0円の商品の金額（単価・小計）を「¥0」でなく「無料」（カゴの商品名の下は「無料コンテンツ」）と出す
 //（小計・合計など商品以外の金額は「¥0」のまま。
 //  ブロック版のカート・支払い画面はPHPの価格フィルターが効かないので、表示された金額を書き換える。
 //  文字はReactが管理しているので、要素は差し替えず「0」の文字だけ書き換え、「¥」は隠す。描き直されたら書き換え直す）
@@ -212,10 +214,12 @@ add_action('wp_footer', function(){
       var symbol=bdi.querySelector('.wc-block-components-formatted-money-amount__currency-symbol');
       var text=bdi.lastChild;
       if(!symbol||!text||text.nodeType!==3)return;
+      //お買い物カゴの商品名の下（単価）だけ「無料コンテンツ」、右側の金額と支払い画面は「無料」
+      var label=bdi.closest('.wc-block-cart-items__row .wc-block-cart-item__prices')?'無料コンテンツ':'無料';
       if(text.nodeValue.trim()==='0'){
-        text.nodeValue='無料';
+        text.nodeValue=label;
         symbol.hidden=true;
-      }else if(text.nodeValue!=='無料'&&symbol.hidden){
+      }else if(text.nodeValue!==label&&symbol.hidden){
         symbol.hidden=false;
       }
     });
@@ -248,6 +252,26 @@ function hp_cart_is_free_only(){
   }
   return true;
 }
+
+//無料コンテンツだけの注文では、お届け先住所・配送オプション・請求先住所・注文メモを出さない
+//1. 配送不要にする（ブロック版はこれでお届け先住所と配送オプションを出さなくなる）
+add_filter('woocommerce_cart_needs_shipping', function($needs){
+  return hp_cart_is_free_only() ? false : $needs;
+});
+//2. 住所の入力欄を必須から外して隠す（配送不要だとブロック版は請求先住所を必ず出し、必須欄が空だと注文できないため）
+add_filter('woocommerce_get_country_locale', function($locale){
+  if (!(is_checkout() || (defined('REST_REQUEST') && REST_REQUEST)) || !hp_cart_is_free_only()) return $locale;
+  foreach (array('first_name', 'last_name', 'company', 'address_1', 'address_2', 'city', 'state', 'postcode', 'phone') as $key) {
+    $locale['JP'][$key]['required'] = false;
+    $locale['JP'][$key]['hidden'] = true;
+  }
+  return $locale;
+});
+//3. 残った請求先住所の欄（見出し・国）と注文メモを画面に出さない
+add_action('wp_head', function(){
+  if (!function_exists('is_checkout') || !is_checkout() || is_order_received_page() || !hp_cart_is_free_only()) return;
+  echo '<style>.wc-block-checkout__billing-fields,.wc-block-checkout__order-notes{display:none!important}</style>';
+});
 
 //無料の商品だけの注文は、注文を受け付ける時（Store API）にアカウント作成を必須にする
 //（画面を描く時には効かせない。効かせるとブロック版がチェック欄ごと消してしまうため。画面側は下のスクリプトで固定する）
