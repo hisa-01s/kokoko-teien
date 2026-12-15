@@ -123,11 +123,11 @@ add_action('woocommerce_single_product_summary', function(){
   echo '<h1 class="hp-product-title">'.esc_html(get_the_title()).'</h1>';
 }, 5);
 
-//価格が0円の商品は「¥0」でなく「無料」と出す（商品ページ・一覧・関連商品）。価格未入力の商品はそのまま
+//価格が0円の商品は「¥0」でなく「無料コンテンツ」と出す（商品ページ・一覧・関連商品）。価格未入力の商品はそのまま
 add_filter('woocommerce_get_price_html', function($price_html, $product){
   $max = $product->is_type('variable') ? $product->get_variation_price('max') : $product->get_price();
   if ($max === '' || $max === null || (float)$max > 0) return $price_html;
-  return '<span class="woocommerce-Price-amount amount hp-price-free">無料</span>';
+  return '<span class="woocommerce-Price-amount amount hp-price-free">無料コンテンツ</span>';
 }, 10, 2);
 
 //商品ページ：数量欄に見出しと－／＋ボタンを付ける（カートページの数量欄はそのまま）
@@ -159,16 +159,20 @@ document.addEventListener('click',function(e){
   <?php
 });
 
-//商品ページ：「バッグに追加」の下に「今すぐ購入」ボタンを置き、押すとカートに入れてご注文手続きへ進む
+//商品ページ：「バッグにいれる」の下に「今すぐ購入」ボタンを置き、押すとカートに入れてご注文手続きへ進む
 add_filter('woocommerce_product_single_add_to_cart_text', function(){
-  return 'バッグに追加';
+  return 'バッグにいれる';
+});
+//関連商品・一覧のボタン「お買い物カゴに追加」も「バッグにいれる」にする（「続きを読む」など別の文言のボタンはそのまま）
+add_filter('woocommerce_product_add_to_cart_text', function($text){
+  return str_replace('お買い物カゴに追加', 'バッグにいれる', $text);
 });
 add_action('woocommerce_after_add_to_cart_button', function(){
   global $product;
   if (!$product || !$product->is_type('simple')) return;
-  //価格が0円の商品は「今すぐもらう」にする（価格未入力の商品は「今すぐ購入」のまま）
+  //価格が0円の商品は「いますぐもらう」にする（価格未入力の商品は「今すぐ購入」のまま）
   $price = $product->get_price();
-  $label = ($price !== '' && (float)$price <= 0) ? '今すぐもらう' : '今すぐ購入';
+  $label = ($price !== '' && (float)$price <= 0) ? 'いますぐもらう' : '今すぐ購入';
   printf(
     '<button type="submit" name="add-to-cart" value="%d" class="button hp-buy-now" formaction="%s">%s</button>',
     $product->get_id(),
