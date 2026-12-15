@@ -272,6 +272,11 @@ add_action('wp_head', function(){
   if (!function_exists('is_checkout') || !is_checkout() || is_order_received_page() || !hp_cart_is_free_only()) return;
   echo '<style>.wc-block-checkout__billing-fields,.wc-block-checkout__order-notes,.wp-block-woocommerce-checkout-order-summary-coupon-form-block{display:none!important}</style>';
 });
+//お買い物カゴも、無料コンテンツだけの時は右側の「クーポンを追加」を出さない
+add_action('wp_head', function(){
+  if (!function_exists('is_cart') || !is_cart() || !hp_cart_is_free_only()) return;
+  echo '<style>.wp-block-woocommerce-cart-order-summary-coupon-form-block{display:none!important}</style>';
+});
 
 //レジ画面の文言：「注文概要」→「概要」、同意文の「購入を続行すると」→「注文を確定すると」
 //（ブロック版の文字はJavaScript側の翻訳から出るので、翻訳のフィルターで差し替える）
