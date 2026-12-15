@@ -73,7 +73,8 @@ add_filter('get_toc_tag', function($html){
 add_filter('the_title', function($title, $id = 0){
   if (is_admin() || !function_exists('wc_get_page_id')) return $title;
   if ((int)$id === wc_get_page_id('cart')) return 'バッグの中身';
-  if ((int)$id === wc_get_page_id('checkout')) return 'レジ';
+  //支払いページは、無料コンテンツだけの時は「受け取り」
+  if ((int)$id === wc_get_page_id('checkout')) return hp_cart_is_free_only() ? '受け取り' : 'レジ';
   return $title;
 }, 10, 2);
 //お買い物カゴ右側の見出し「お買い物カゴの合計」を「バッグの合計」にする
@@ -81,9 +82,15 @@ add_filter('the_title', function($title, $id = 0){
 add_filter('render_block_woocommerce/cart-order-summary-heading-block', function($html){
   return preg_replace('/^(\s*<div)\b/', '$1 data-content="バッグの合計"', $html, 1);
 });
-//お買い物カゴのボタン「購入手続きに進む」を「レジに進む」にする（同じくdata-属性で文言を渡す）
+//お買い物カゴのボタン「購入手続きに進む」を「レジに進む」（無料コンテンツだけの時は「進む」）にする（同じくdata-属性で文言を渡す）
 add_filter('render_block_woocommerce/proceed-to-checkout-block', function($html){
-  return preg_replace('/^(\s*<div)\b/', '$1 data-button-label="レジに進む"', $html, 1);
+  $label = hp_cart_is_free_only() ? '進む' : 'レジに進む';
+  return preg_replace('/^(\s*<div)\b/', '$1 data-button-label="'.esc_attr($label).'"', $html, 1);
+});
+//レジ画面のボタン「注文を確定」を、無料コンテンツだけの時は「確定する」にする（同じくdata-属性で文言を渡す）
+add_filter('render_block_woocommerce/checkout-actions-block', function($html){
+  if (!hp_cart_is_free_only()) return $html;
+  return preg_replace('/^(\s*<div)\b/', '$1 data-place-order-button-label="確定する"', $html, 1);
 });
 
 //商品ページの説明タブ見出し「説明」（h2）を表示しない
