@@ -159,7 +159,7 @@ document.addEventListener('click',function(e){
   <?php
 });
 
-//商品ページ：「バッグにいれる」の下に「今すぐ購入」ボタンを置き、押すとカートに入れてご注文手続きへ進む
+//商品ページ：「バッグにいれる」の下に「いますぐ購入」ボタンを置き、押すとカートに入れてご注文手続きへ進む
 add_filter('woocommerce_product_single_add_to_cart_text', function(){
   return 'バッグにいれる';
 });
@@ -170,9 +170,9 @@ add_filter('woocommerce_product_add_to_cart_text', function($text){
 add_action('woocommerce_after_add_to_cart_button', function(){
   global $product;
   if (!$product || !$product->is_type('simple')) return;
-  //価格が0円の商品は「いますぐもらう」にする（価格未入力の商品は「今すぐ購入」のまま）
+  //価格が0円の商品は「いますぐもらう」にする（価格未入力の商品は「いますぐ購入」のまま）
   $price = $product->get_price();
-  $label = ($price !== '' && (float)$price <= 0) ? 'いますぐもらう' : '今すぐ購入';
+  $label = ($price !== '' && (float)$price <= 0) ? 'いますぐもらう' : 'いますぐ購入';
   printf(
     '<button type="submit" name="add-to-cart" value="%d" class="button hp-buy-now" formaction="%s">%s</button>',
     $product->get_id(),
