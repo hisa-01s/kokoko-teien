@@ -62,9 +62,9 @@ add_filter('cocoon_part__tmp/date-tags', function($content){
   return $content;
 });
 
-//お買い物カゴ・商品ページ・マイアカウント（住所など）・注文完了画面では目次を表示しない
+//お買い物カゴ・ショップ・商品カテゴリー・商品ページ・マイアカウント（住所など）・注文完了画面では目次を表示しない
 add_filter('get_toc_tag', function($html){
-  if (function_exists('is_cart') && (is_cart() || is_product() || is_account_page() || is_order_received_page())) return '';
+  if (function_exists('is_cart') && (is_cart() || is_shop() || is_product_taxonomy() || is_product() || is_account_page() || is_order_received_page())) return '';
   return $html;
 });
 
