@@ -214,8 +214,8 @@ add_action('wp_footer', function(){
       var symbol=bdi.querySelector('.wc-block-components-formatted-money-amount__currency-symbol');
       var text=bdi.lastChild;
       if(!symbol||!text||text.nodeType!==3)return;
-      //お買い物カゴの商品名の下（単価）だけ「無料コンテンツ」、右側の金額と支払い画面は「無料」
-      var label=bdi.closest('.wc-block-cart-items__row .wc-block-cart-item__prices')?'無料コンテンツ':'無料';
+      //商品名の下（単価）は「無料コンテンツ」、右側の金額は「無料」（お買い物カゴ・レジの概要とも）
+      var label=bdi.closest('.wc-block-cart-items__row .wc-block-cart-item__prices, .wc-block-components-order-summary-item__individual-prices')?'無料コンテンツ':'無料';
       if(text.nodeValue.trim()==='0'){
         text.nodeValue=label;
         symbol.hidden=true;
@@ -267,11 +267,25 @@ add_filter('woocommerce_get_country_locale', function($locale){
   }
   return $locale;
 });
-//3. 残った請求先住所の欄（見出し・国）と注文メモを画面に出さない
+//3. 残った請求先住所の欄（見出し・国）・注文メモ・右側の「クーポンを追加」を画面に出さない
 add_action('wp_head', function(){
   if (!function_exists('is_checkout') || !is_checkout() || is_order_received_page() || !hp_cart_is_free_only()) return;
-  echo '<style>.wc-block-checkout__billing-fields,.wc-block-checkout__order-notes{display:none!important}</style>';
+  echo '<style>.wc-block-checkout__billing-fields,.wc-block-checkout__order-notes,.wp-block-woocommerce-checkout-order-summary-coupon-form-block{display:none!important}</style>';
 });
+
+//レジ画面の文言：「注文概要」→「概要」、同意文の「購入を続行すると」→「注文を確定すると」
+//（ブロック版の文字はJavaScript側の翻訳から出るので、翻訳のフィルターで差し替える）
+add_action('wp_enqueue_scripts', function(){
+  if (!function_exists('is_checkout') || !is_checkout() || is_order_received_page()) return;
+  wp_add_inline_script('wp-i18n', <<<'JS'
+wp.hooks.addFilter('i18n.gettext_woocommerce', 'hp/checkout-wording', function(translation, text){
+  if (text === 'Order summary') return '概要';
+  if (text === 'By proceeding with your purchase you agree to our %1$s and %2$s') return translation.replace('購入を続行すると', '注文を確定すると');
+  return translation;
+});
+JS
+  );
+}, 20);
 
 //無料の商品だけの注文は、注文を受け付ける時（Store API）にアカウント作成を必須にする
 //（画面を描く時には効かせない。効かせるとブロック版がチェック欄ごと消してしまうため。画面側は下のスクリプトで固定する）
