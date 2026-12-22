@@ -30,6 +30,12 @@ add_filter('woocommerce_get_endpoint_url', function($url, $endpoint){
   return 'hp-cart' === $endpoint ? wc_get_cart_url() : $url;
 }, 10, 2);
 
+//マイコンテンツ（/ec/my-account/downloads/）の表では「残りのダウンロード」「期限」の列を表示しない
+add_filter('woocommerce_account_downloads_columns', function($columns){
+  if (is_wc_endpoint_url('downloads')) unset($columns['download-remaining'], $columns['download-expires']);
+  return $columns;
+});
+
 //パンくずリストの「Home」をショップ（/ec/）ではなくサイトTOP（/）へリンクさせる
 function hp_breadcrumbs_home_to_site_top($content){
   $shop_home = esc_url(get_home_url());
