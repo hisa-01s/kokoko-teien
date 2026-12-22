@@ -1,8 +1,10 @@
 # ===== /ec/ トップ → サイトトップへ 301 リダイレクト =====
 # ※ /ec/ 配下は WordPress の .htaccess が親（ルート）のルールより優先されるため、ここに記述する。
+# ※ ?download_file=… や ?wc-ajax=… など、パラメータ付きの /ec/ は WooCommerce が使うため転送しない。
 # ※ 対象は /ec/ のトップのみ。/ec/wp-admin/ など配下のURLはそのまま動く。
 <IfModule mod_rewrite.c>
 RewriteEngine On
+RewriteCond %{QUERY_STRING} ^$
 RewriteRule ^$ https://heal-place.com/ [R=301,L]
 </IfModule>
 
