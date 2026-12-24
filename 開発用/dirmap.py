@@ -1,6 +1,6 @@
 import csv, os, re, html, glob, datetime, sys
 ROOT = r"C:/Users/user/OneDrive/デスクトップ/heal-place"
-SRC = f"{ROOT}/開発用/ディレクトリマップ/directory-map_20261213_2251_KW.csv"
+SRC = f"{ROOT}/開発用/ディレクトリマップ/directory-map_20261224_2210_KW.csv"
 BASE = "https://heal-place.com/"
 N = {1:"1",2:"2",3:"３",4:"４",5:"５",6:"６"}
 H2KEYS = [f"h2：{N[n]}つ目画像" for n in range(1,7)]
@@ -91,6 +91,24 @@ NEWKW = {
     "column/culture/season_change/": [("季節の移ろい", "880")],
     "column/life/hyakkin_storage/": [("100 均 収納", "6600")],
     "column/hobby/tokyo_spots/": [("東京 有名な場所", "4400")],
+    "column/culture/ginza_wagashi/": [("銀座 和菓子", "2900")],
+    "column/culture/hachiman_benefit/": [("鶴岡八幡宮 ご利益", "3600")],
+    "column/culture/kamakura_ajisai/": [("紫陽花の見頃 鎌倉", "3600")],
+    "column/culture/kamakura_omamori/": [("鎌倉 お守り", "590")],
+    "column/culture/kamakura_shrine/": [("鎌倉の神社", "14800"), ("鎌倉 寺", "5400"), ("鎌倉 のお寺", "3600")],
+    "column/culture/kyoto_enmusubi/": [("京都 縁結び 神社", "5400"), ("縁結び神社 最強", "3600")],
+    "column/culture/kyoto_tea/": [("京都 の お茶", "3600")],
+    "column/culture/kyoto_wagashi/": [("京都和菓子老舗", "5400")],
+    "column/culture/kyukyodo_kyoto/": [("鳩居堂 京都", "5400"), ("京都鳩居堂 別館", "2400")],
+    "column/culture/matcha_kakigori/": [("抹茶かき氷", "4400")],
+    "column/culture/pottery_shop/": [("陶器 専門店", "4400")],
+    "column/culture/ryosoku_omamori/": [("両足院 お守り", "4400"), ("両足院 お守り作り", "1600"), ("建仁寺お守り", "590")],
+    "column/culture/sakura_wagashi/": [("桜の 和菓子", "2400")],
+    "column/culture/tenugui_stylish/": [("おしゃれな手ぬぐい", "4400")],
+    "column/culture/tokyo_power/": [("東京 パワースポット神社", "6600"), ("神社で開運", "5400"), ("東京 金運神社", "3600"), ("東京 仕事運 神社", "1900"), ("関東 パワースポット", "4400")],
+    "column/culture/tosen_jinja/": [("湯泉神社", "5400")],
+    "column/culture/ubusuna_shrine/": [("産土神社", "4400")],
+    "column/culture/wagashi_beauty/": [("和菓子 きれい", "1900")],
 }
 for u in sorted(live - seen):
     notes.append(f"new: {u}")
