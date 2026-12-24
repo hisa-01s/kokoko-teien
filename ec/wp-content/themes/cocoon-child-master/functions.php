@@ -30,6 +30,22 @@ add_filter('woocommerce_get_endpoint_url', function($url, $endpoint){
   return 'hp-cart' === $endpoint ? wc_get_cart_url() : $url;
 }, 10, 2);
 
+//マイコンテンツ（/ec/my-account/downloads/）の表は「商品」「取得日」「ダウンロード」の3列にする
+add_filter('woocommerce_account_downloads_columns', function($columns){
+  if (!is_wc_endpoint_url('downloads')) return $columns;
+  return array(
+    'download-product' => '商品',
+    'hp-download-date' => '取得日',
+    'download-file'    => 'ダウンロード',
+  );
+});
+//取得日には注文日を出す
+add_action('woocommerce_account_downloads_column_hp-download-date', function($download){
+  $order = wc_get_order($download['order_id']);
+  $date  = $order ? $order->get_date_created() : null;
+  if ($date) echo '<time datetime="'.esc_attr($date->date('c')).'">'.esc_html(wc_format_datetime($date)).'</time>';
+});
+
 //パンくずリストの「Home」をショップ（/ec/）ではなくサイトTOP（/）へリンクさせる
 function hp_breadcrumbs_home_to_site_top($content){
   $shop_home = esc_url(get_home_url());
