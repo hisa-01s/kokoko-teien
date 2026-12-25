@@ -121,6 +121,20 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   nav.gnav ul{display:flex;justify-content:center;gap:40px;list-style:none;font-size:15px}
   nav.gnav a{padding-bottom:3px;border-bottom:1px solid transparent}
   nav.gnav a:hover,nav.gnav a.cur{border-color:var(--text);color:var(--text)}
+  /* 「コンテンツ」のプルダウン（クリックで開閉） */
+  nav.gnav li{position:relative}
+  nav.gnav summary{cursor:pointer;list-style:none;padding-bottom:3px;border-bottom:1px solid transparent}
+  nav.gnav summary::-webkit-details-marker{display:none}
+  nav.gnav summary::after{content:"";display:inline-block;width:6px;height:6px;margin-left:8px;border-right:1px solid currentColor;border-bottom:1px solid currentColor;transform:translateY(-3px) rotate(45deg)}
+  nav.gnav details[open] summary::after{transform:translateY(1px) rotate(-135deg)}
+  nav.gnav summary:hover,nav.gnav summary.cur{border-color:var(--text);color:var(--text)}
+  nav.gnav .sub{position:absolute;top:calc(100% + 10px);left:50%;transform:translateX(-50%);z-index:60;flex-direction:column;gap:0;min-width:180px;padding:8px 0;background:var(--white);border:1px solid var(--line);box-shadow:0 6px 18px rgba(0,0,0,.08);font-size:14px}
+  nav.gnav .sub a{display:block;padding:8px 20px;border:0;white-space:nowrap}
+  nav.gnav .sub a:hover,nav.gnav .sub a.cur{background:rgba(3,53,33,.06);color:var(--green)}
+  /* 右上のアイコン：幅が狭いと中央のロゴに重なるので、文字は隠してアイコンだけにする */
+  @media (max-width:1100px){
+    .hd-icons span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  }
 
   /* ===== パンくず ===== */
   .breadcrumb{font-size:12px;padding:18px 0}
@@ -244,12 +258,20 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     <nav class="gnav" aria-label="グローバルメニュー">
       <ul>
         <li><a href="/">TOP</a></li>
-        <li><a href="/column/" class="cur" aria-current="page">コラム</a></li>
-        <li><a href="/contents/free/">フリーコンテンツ</a></li>
+        <li>
+          <details>
+            <summary class="cur">コンテンツ</summary>
+            <ul class="sub">
+              <li><a href="/contents/free/">フリーコンテンツ</a></li>
+              <li><a href="/column/" class="cur" aria-current="page">コラム</a></li>
+            </ul>
+          </details>
+        </li>
         <li><a href="/contact/">問い合わせ</a></li>
       </ul>
     </nav>
     <div class="hd-icons">
+      <a href="/contents/free/"><img src="../../../asset/image/book.svg" alt="" width="22" height="22"><span>フリーコンテンツ</span></a>
       <a href="https://heal-place.com/ec/my-account/"><img src="../../../asset/image/account.svg" alt="" width="22" height="22"><span>アカウント</span></a>
       <a href="https://heal-place.com/ec/cart/"><img src="../../../asset/image/cart.svg" alt="" width="22" height="22"><b class="cart-count" hidden></b><span>バッグ</span></a>
     </div>
