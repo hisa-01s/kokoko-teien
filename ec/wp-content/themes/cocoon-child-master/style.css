@@ -31,6 +31,20 @@ Version:    1.1.3
 .hp-gnav ul{display:flex;justify-content:center;gap:40px;list-style:none;margin:0;padding:0;font-size:15px}
 .hp-gnav a{padding-bottom:3px;border-bottom:1px solid transparent}
 .hp-header .hp-gnav a:hover{border-color:#121212;color:#121212}
+/* 「コンテンツ」のプルダウン（クリックで開閉） */
+.hp-gnav li{position:relative;margin:0;padding:0}
+.hp-gnav summary{cursor:pointer;list-style:none;padding-bottom:3px;border-bottom:1px solid transparent;color:rgba(18,18,18,.75)}
+.hp-gnav summary::-webkit-details-marker{display:none}
+.hp-gnav summary::after{content:"";display:inline-block;width:6px;height:6px;margin-left:8px;border-right:1px solid currentColor;border-bottom:1px solid currentColor;transform:translateY(-3px) rotate(45deg)}
+.hp-gnav details[open] summary::after{transform:translateY(1px) rotate(-135deg)}
+.hp-gnav summary:hover{border-color:#121212;color:#121212}
+.hp-gnav .hp-sub{position:absolute;top:calc(100% + 10px);left:50%;transform:translateX(-50%);z-index:60;flex-direction:column;gap:0;min-width:180px;padding:8px 0;background:#fff;border:1px solid rgba(18,18,18,.12);box-shadow:0 6px 18px rgba(0,0,0,.08);font-size:14px}
+.hp-header .hp-gnav .hp-sub a{display:block;padding:8px 20px;border:0;white-space:nowrap}
+.hp-header .hp-gnav .hp-sub a:hover{background:rgba(3,53,33,.06);color:#033521}
+/* 右上のアイコン：幅が狭いと中央のロゴに重なるので、文字は隠してアイコンだけにする */
+@media screen and (max-width: 1100px){
+  .hp-icons span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+}
 .hp-icons{position:absolute;top:24px;right:40px;display:flex;gap:28px}
 .hp-header .hp-icons a{display:flex;align-items:center;gap:6px;font-size:14px;color:#033521;transition:opacity .3s}
 .hp-icons a:hover{opacity:.6}
