@@ -9,8 +9,8 @@ if ( !defined( 'ABSPATH' ) ) exit; ?>
         <ul>
           <li><a href="/">TOP</a></li>
           <li><a href="/column/">コラム</a></li>
-          <li><a href="/contents/stress-check/">フリーコンテンツ</a></li>
-          <li><a href="mailto:info@heal-place.com">問い合わせ</a></li>
+          <li><a href="/contents/free/">フリーコンテンツ</a></li>
+          <li><a href="/contact/">問い合わせ</a></li>
         </ul>
       </nav>
       <div class="hp-icons">
