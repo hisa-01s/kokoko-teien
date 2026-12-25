@@ -8,12 +8,20 @@ if ( !defined( 'ABSPATH' ) ) exit; ?>
       <nav class="hp-gnav" aria-label="グローバルメニュー">
         <ul>
           <li><a href="/">TOP</a></li>
-          <li><a href="/column/">コラム</a></li>
-          <li><a href="/contents/free/">フリーコンテンツ</a></li>
+          <li>
+            <details>
+              <summary>コンテンツ</summary>
+              <ul class="hp-sub">
+                <li><a href="/contents/free/">フリーコンテンツ</a></li>
+                <li><a href="/column/">コラム</a></li>
+              </ul>
+            </details>
+          </li>
           <li><a href="/contact/">問い合わせ</a></li>
         </ul>
       </nav>
       <div class="hp-icons">
+        <a href="/contents/free/"><img src="/asset/image/book.svg" alt="" width="22" height="22"><span>フリーコンテンツ</span></a>
         <a href="https://heal-place.com/ec/my-account/"><img src="/asset/image/account.svg" alt="" width="22" height="22"><span>アカウント</span></a>
         <a href="https://heal-place.com/ec/cart/"><img src="/asset/image/cart.svg" alt="" width="22" height="22"><b class="hp-cart-count" hidden></b><span>バッグ</span></a>
       </div>
