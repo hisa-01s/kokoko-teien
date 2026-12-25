@@ -32,14 +32,15 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <!-- ===== SEO ===== -->
 <!-- 仮ページのため検索エンジンに載せない。本公開時にこの行を外す -->
 <meta name="robots" content="noindex">
-<title>フリーコンテンツ | ココロノ庭園</title>
-<meta name="description" content="ココロノ庭園の無料コンテンツのページです。">
+<title>フリーコンテンツ｜お守り・御朱印帳・枯山水の歴史 | ココロノ庭園</title>
+<meta name="description" content="ココロノ庭園のフリーコンテンツ。お守り、御朱印帳、枯山水がどう生まれ、どう受け継がれてきたのかを、やさしく読める資料にまとめました。どれも無料でお読みいただけます。">
 <!-- 公開URLが決まったら設定 -->
 <!-- <link rel="canonical" href="https://heal-place.com/contents/free/"> -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="ココロノ庭園">
-<meta property="og:title" content="フリーコンテンツ | ココロノ庭園">
-<meta property="og:description" content="ココロノ庭園の無料コンテンツのページです。">
+<meta property="og:title" content="フリーコンテンツ｜お守り・御朱印帳・枯山水の歴史 | ココロノ庭園">
+<meta property="og:description" content="お守り、御朱印帳、枯山水の歴史を、やさしく読める無料資料にまとめました。">
+<meta property="og:image" content="https://heal-place.com/ec/wp-content/uploads/2026/12/omamori-history-cover.jpg">
 <!-- <meta property="og:url" content="https://heal-place.com/contents/free/"> -->
 <meta name="twitter:card" content="summary_large_image">
 
@@ -189,6 +190,32 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     .f-top{grid-template-columns:1fr}
     .f-bottom{flex-direction:column;gap:14px}
   }
+
+  /* ===== フリーコンテンツ一覧（コラム一覧のカードを3列で使う） ===== */
+  .free-list{padding-bottom:110px}
+  .free-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px 24px;list-style:none}
+  .free-grid a{display:flex;flex-direction:column;height:100%}
+  .free-grid .thumb{position:relative;aspect-ratio:1/1;margin-bottom:16px;overflow:hidden;background:#f4f1ea}
+  .free-grid .thumb img{width:100%;height:100%;object-fit:cover;transition:opacity .3s}
+  .free-grid a:hover .thumb img{opacity:.8}
+  .free-grid .badge{position:absolute;top:12px;left:12px;padding:0 10px;background:var(--green);color:#fff;font-size:12px;line-height:24px;letter-spacing:.08em}
+  .free-grid h3{font-size:18px;line-height:1.6;margin-bottom:8px}
+  .free-grid .desc{font-size:14px;line-height:1.9}
+  .free-grid .meta{margin-top:8px;font-size:12px;color:var(--text-sub)}
+  .free-grid .more{display:inline-flex;align-items:center;gap:10px;align-self:flex-start;margin-top:auto;padding:7px 22px;border:1px solid var(--green);border-radius:999px;color:var(--green);font-size:13px;transition:background .3s,color .3s}
+  .free-grid .meta+.more{margin-top:18px}
+  .free-grid .more::after{content:"";width:6px;height:6px;border-top:1px solid currentColor;border-right:1px solid currentColor;transform:rotate(45deg)}
+  .free-grid a:hover .more{background:var(--green);color:#fff}
+  .free-note{margin-top:40px;font-size:13px}
+  @media (max-width:900px){
+    .free-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 14px}
+    .free-grid h3{font-size:15px}
+    .free-grid .desc{font-size:13px}
+    .free-list{padding-bottom:72px}
+  }
+  @media (max-width:600px){
+    .free-grid{grid-template-columns:minmax(0,1fr);gap:40px}
+  }
   .legal{max-width:var(--article);margin:0 auto;padding:40px 0 100px}
   .legal h1{font-size:26px;margin:24px 0 20px}
   .legal .lead{margin-bottom:32px}
@@ -238,10 +265,46 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         <li>フリーコンテンツ</li>
       </ol>
     </nav>
-    <section class="legal">
+    <div class="list-head">
+      <p class="en">Free Contents</p>
       <h1>フリーコンテンツ</h1>
-      <p class="lead">ココロノ庭園の無料コンテンツのページです。</p>
-      <p>このページは準備中です。</p>
+      <p class="lead">お守りや御朱印、枯山水など、日本の祈りと庭の文化を気軽に読める読み物にまとめました。どれも無料でお読みいただけます。</p>
+    </div>
+
+    <section class="free-list">
+      <section class="cat-sec" id="history">
+        <div class="cat-head"><h2>歴史を知る</h2><p class="en">History</p></div>
+        <ul class="free-grid">
+          <li>
+            <a href="https://heal-place.com/ec/product/%e3%81%8a%e5%ae%88%e3%82%8a%e3%81%ae%e6%ad%b4%e5%8f%b2/">
+              <div class="thumb"><img src="https://heal-place.com/ec/wp-content/uploads/2026/12/omamori-history-cover-600x600.jpg" alt="お守りの歴史 表紙" width="600" height="600" loading="lazy"><span class="badge">無料</span></div>
+              <h3>お守りの歴史</h3>
+              <p class="desc">縄文の勾玉、陰陽道の札、平安貴族の懸守、江戸のお札をへて、いまの袋の形へ。お守りの移り変わりと、持ち方・返し方の基本をやさしくまとめました。</p>
+              <p class="meta">PDF・A4・表紙つき全11ページ</p>
+              <span class="more">詳しく見る</span>
+            </a>
+          </li>
+          <li>
+            <a href="https://heal-place.com/ec/product/%e5%be%a1%e6%9c%b1%e5%8d%b0%e5%b8%b3%e3%81%ae%e6%ad%b4%e5%8f%b2/">
+              <div class="thumb"><img src="https://heal-place.com/ec/wp-content/uploads/2026/12/goshuincho-thumb-01-600x600.jpg" alt="御朱印帳の歴史 表紙" width="600" height="600" loading="lazy"><span class="badge">無料</span></div>
+              <h3>御朱印帳の歴史</h3>
+              <p class="desc">お経を納めた証にいただいた「納経」から、いまの御朱印めぐりのブームまで。御朱印と御朱印帳がどう生まれ、どう広まってきたのかをたどります。</p>
+              <p class="meta">無料コンテンツ</p>
+              <span class="more">詳しく見る</span>
+            </a>
+          </li>
+          <li>
+            <a href="https://heal-place.com/ec/product/karesan_history/">
+              <div class="thumb"><img src="https://heal-place.com/ec/wp-content/uploads/2026/12/5ba897d6d697425ab4b38f14e988b482.jpg" alt="枯山水の歴史 表紙" width="788" height="788" loading="lazy"><span class="badge">無料</span></div>
+              <h3>枯山水の歴史</h3>
+              <p class="desc">水を使わず、石と砂で山や水の流れを描く枯山水。禅寺の庭として育ってきたその千年の歩みを、10ページでやさしくたどります。</p>
+              <p class="meta">無料ダウンロード資料・全10ページ</p>
+              <span class="more">詳しく見る</span>
+            </a>
+          </li>
+        </ul>
+        <p class="free-note">※ 各ページから無料でお受け取りいただけます。</p>
+      </section>
     </section>
   </div>
 </main>
