@@ -4,8 +4,10 @@ if ( !defined( 'ABSPATH' ) ) exit; ?>
 <div id="header-container" class="header-container hp-header-container">
   <header class="hp-header">
     <div class="hp-header-in">
+      <input type="checkbox" id="hp-gnav-toggle" class="hp-gnav-toggle" aria-label="メニューを開く" aria-controls="hp-gnav">
+      <label for="hp-gnav-toggle" class="hp-gnav-btn" aria-hidden="true"><span></span></label>
       <a href="/" class="hp-logo"><img src="/asset/image/logo-mark.webp" alt="" width="46" height="46"><b>ココロノ庭園</b></a>
-      <nav class="hp-gnav" aria-label="グローバルメニュー">
+      <nav class="hp-gnav" id="hp-gnav" aria-label="グローバルメニュー">
         <ul>
           <li><a href="/">TOP</a></li>
           <li>

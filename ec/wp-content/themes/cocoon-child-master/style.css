@@ -20,7 +20,8 @@ Version:    1.1.3
 /* スキン（grayish）が下層ページのヘッダーを半透明グレーにするので白で上書き。
    幅1023px以下で固定表示（sticky）を解除するので、スマホでも固定に戻す */
 .body #header-container.hp-header-container{background-color:#fff;position:sticky}
-.hp-header-in{position:relative;max-width:1200px;margin:0 auto;padding:20px 40px 14px;display:flex;flex-direction:column;align-items:center;gap:14px;box-sizing:border-box;font-family:"Noto Sans JP",sans-serif;line-height:1.9;letter-spacing:.06em}
+/* ロゴ左・メニュー・アイコン右の1段 */
+.hp-header-in{position:relative;max-width:1200px;margin:0 auto;padding:18px 40px;display:flex;align-items:center;gap:48px;box-sizing:border-box;font-family:"Noto Sans JP",sans-serif;line-height:1.9;letter-spacing:.06em}
 .hp-header a{color:rgba(18,18,18,.75);text-decoration:none}
 .hp-logo{font-family:"Zen Kaku Gothic New",sans-serif;line-height:1;text-align:center}
 .hp-header .hp-logo{color:#033521}
@@ -28,7 +29,7 @@ Version:    1.1.3
 /* タイトルの左にロゴマーク */
 .hp-header .hp-logo{display:flex;align-items:center;gap:10px}
 .hp-logo img{width:46px;height:46px;display:block}
-.hp-gnav ul{display:flex;justify-content:center;gap:40px;list-style:none;margin:0;padding:0;font-size:15px}
+.hp-gnav ul{display:flex;gap:40px;list-style:none;margin:0;padding:0;font-size:15px}
 .hp-gnav a{padding-bottom:3px;border-bottom:1px solid transparent}
 .hp-header .hp-gnav a:hover{border-color:#121212;color:#121212}
 /* 「コンテンツ」のプルダウン（クリックで開閉） */
@@ -41,11 +42,11 @@ Version:    1.1.3
 .hp-gnav .hp-sub{position:absolute;top:calc(100% + 10px);left:50%;transform:translateX(-50%);z-index:60;flex-direction:column;gap:0;min-width:180px;padding:8px 0;background:#fff;border:1px solid rgba(18,18,18,.12);box-shadow:0 6px 18px rgba(0,0,0,.08);font-size:14px}
 .hp-header .hp-gnav .hp-sub a{display:block;padding:8px 20px;border:0;white-space:nowrap}
 .hp-header .hp-gnav .hp-sub a:hover{background:rgba(3,53,33,.06);color:#033521}
-/* 右上のアイコン：幅が狭いと中央のロゴに重なるので、文字は隠してアイコンだけにする */
+/* 右上のアイコン：幅が狭いとメニューとぶつかるので、文字は隠してアイコンだけにする */
 @media screen and (max-width: 1100px){
   .hp-icons span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 }
-.hp-icons{position:absolute;top:24px;right:40px;display:flex;gap:28px}
+.hp-icons{display:flex;gap:28px;margin-left:auto}
 .hp-header .hp-icons a{display:flex;align-items:center;gap:6px;font-size:14px;color:#033521;transition:opacity .3s}
 .hp-icons a:hover{opacity:.6}
 .hp-icons img{width:22px;height:22px;display:block}
@@ -55,15 +56,33 @@ Version:    1.1.3
 .hp-cart-count[hidden]{display:none}
 /* Cocoonのモバイル用ヘッダーメニューは使わない */
 .mobile-header-menu-buttons{display:none !important}
+/* ハンバーガーボタン（スマホ幅だけ表示。チェックボックスで開閉、JSなし） */
+.hp-gnav-toggle{position:absolute;width:1px;height:1px;margin:0;opacity:0;pointer-events:none}
+.hp-gnav-btn{display:none}
 
 @media screen and (max-width: 900px){
-  .hp-header-in{gap:10px;padding:14px 16px 10px}
-  .hp-icons{top:16px;right:16px;gap:12px}
-  .hp-header .hp-logo{align-self:flex-start;gap:8px}
-  .hp-logo img{width:36px;height:36px}
+  /* ハンバーガー左・ロゴ中央・アイコン右。メニューはハンバーガーの中へ */
+  .hp-header-in{display:grid;grid-template-columns:auto 1fr auto;gap:0 12px;padding:12px 16px}
+  .hp-icons{gap:12px}
+  .hp-header .hp-logo{justify-self:center;gap:8px}
+  .hp-logo img{width:32px;height:32px}
+  .hp-logo b{font-size:20px}
   .hp-icons span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
-  .hp-gnav ul{flex-wrap:wrap;gap:4px 20px;font-size:13px;letter-spacing:.03em}
-  .hp-gnav a{white-space:nowrap}
+  .hp-gnav-btn{display:flex;flex-direction:column;justify-content:center;gap:6px;width:28px;height:32px;margin:0;cursor:pointer}
+  .hp-gnav-btn span,.hp-gnav-btn::before,.hp-gnav-btn::after{content:"";display:block;height:1px;background:#121212;transition:transform .3s,opacity .3s}
+  .hp-gnav-toggle:checked + .hp-gnav-btn::before{transform:translateY(7px) rotate(45deg)}
+  .hp-gnav-toggle:checked + .hp-gnav-btn span{opacity:0}
+  .hp-gnav-toggle:checked + .hp-gnav-btn::after{transform:translateY(-7px) rotate(-45deg)}
+  .hp-gnav-toggle:focus-visible + .hp-gnav-btn{outline:2px solid #033521;outline-offset:2px}
+  .hp-gnav{display:none;position:absolute;top:100%;left:0;right:0;background:#fff;border-top:1px solid rgba(18,18,18,.12);border-bottom:1px solid rgba(18,18,18,.12);box-shadow:0 8px 16px rgba(0,0,0,.06)}
+  .hp-gnav-toggle:checked ~ .hp-gnav{display:block}
+  .hp-gnav ul{flex-direction:column;gap:0;padding:4px 16px;font-size:15px}
+  .hp-gnav li{border-bottom:1px solid rgba(18,18,18,.12)}
+  .hp-gnav > ul > li:last-child{border-bottom:0}
+  .hp-header .hp-gnav a,.hp-gnav summary{display:block;padding:14px 4px;border:0}
+  .hp-gnav .hp-sub{position:static;transform:none;min-width:0;padding:0 0 8px 16px;border:0;box-shadow:none;background:none}
+  .hp-gnav .hp-sub li{border:0}
+  .hp-header .hp-gnav .hp-sub a{padding:10px 4px}
 }
 
 /* ===== フッター（TOPページ /index.html と共通。中身は tmp/footer-bottom.php） ===== */
