@@ -104,8 +104,9 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   header.site{position:sticky;top:0;z-index:50;background:var(--white);border-bottom:1px solid var(--line)}
   /* ec（WordPress）側に合わせる：Cocoonの文字詰めと字間 */
   header.site{font-feature-settings:"palt";letter-spacing:.96px}
-  header.site .inner{position:relative;display:flex;flex-direction:column;align-items:center;gap:14px;padding-top:20px;padding-bottom:14px}
-  .hd-icons{position:absolute;top:24px;right:40px;display:flex;gap:28px}
+  /* ロゴ左・メニュー・アイコン右の1段 */
+  header.site .inner{position:relative;display:flex;align-items:center;gap:48px;padding-top:18px;padding-bottom:18px}
+  .hd-icons{display:flex;gap:28px;margin-left:auto}
   .hd-icons a{display:flex;align-items:center;gap:6px;font-size:14px;color:var(--green);transition:opacity .3s}
   .hd-icons a:hover{opacity:.6}
   .hd-icons img{width:22px;height:22px}
@@ -118,7 +119,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   /* ヘッダー：タイトルの左にロゴマーク */
   header.site .logo{display:flex;align-items:center;gap:10px}
   header.site .logo img{width:46px;height:46px}
-  nav.gnav ul{display:flex;justify-content:center;gap:40px;list-style:none;font-size:15px}
+  nav.gnav ul{display:flex;gap:40px;list-style:none;font-size:15px}
   nav.gnav a{padding-bottom:3px;border-bottom:1px solid transparent}
   nav.gnav a:hover,nav.gnav a.cur{border-color:var(--text);color:var(--text)}
   /* 「コンテンツ」のプルダウン（クリックで開閉） */
@@ -131,10 +132,13 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   nav.gnav .sub{position:absolute;top:calc(100% + 10px);left:50%;transform:translateX(-50%);z-index:60;flex-direction:column;gap:0;min-width:180px;padding:8px 0;background:var(--white);border:1px solid var(--line);box-shadow:0 6px 18px rgba(0,0,0,.08);font-size:14px}
   nav.gnav .sub a{display:block;padding:8px 20px;border:0;white-space:nowrap}
   nav.gnav .sub a:hover,nav.gnav .sub a.cur{background:rgba(3,53,33,.06);color:var(--green)}
-  /* 右上のアイコン：幅が狭いと中央のロゴに重なるので、文字は隠してアイコンだけにする */
+  /* 右上のアイコン：幅が狭いとメニューとぶつかるので、文字は隠してアイコンだけにする */
   @media (max-width:1100px){
     .hd-icons span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
   }
+  /* ハンバーガーボタン（スマホ幅だけ表示。チェックボックスで開閉、JSなし） */
+  .gnav-toggle{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+  .gnav-btn{display:none}
 
   /* ===== パンくず ===== */
   .breadcrumb{font-size:12px;padding:18px 0}
@@ -225,13 +229,28 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   @media (max-width:900px){
     html{scroll-padding-top:90px}
     .inner{padding:0 16px}
-    header.site .inner{gap:10px;padding-top:14px;padding-bottom:10px}
-    .hd-icons{top:16px;right:16px;gap:12px}
-    header.site .logo{align-self:flex-start;gap:8px}
-    header.site .logo img{width:36px;height:36px}
+    /* ハンバーガー左・ロゴ中央・アイコン右。メニューはハンバーガーの中へ */
+    header.site .inner{display:grid;grid-template-columns:auto 1fr auto;gap:0 12px;padding-top:12px;padding-bottom:12px}
+    .hd-icons{gap:12px}
+    header.site .logo{justify-self:center;gap:8px}
+    header.site .logo img{width:32px;height:32px}
+    header.site .logo b{font-size:20px}
     .hd-icons span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
-    nav.gnav ul{flex-wrap:wrap;gap:4px 20px;font-size:13px;letter-spacing:.03em}
-    nav.gnav a{white-space:nowrap}
+    .gnav-btn{display:flex;flex-direction:column;justify-content:center;gap:6px;width:28px;height:32px;cursor:pointer}
+    .gnav-btn span,.gnav-btn::before,.gnav-btn::after{content:"";display:block;height:1px;background:var(--text);transition:transform .3s,opacity .3s}
+    .gnav-toggle:checked + .gnav-btn::before{transform:translateY(7px) rotate(45deg)}
+    .gnav-toggle:checked + .gnav-btn span{opacity:0}
+    .gnav-toggle:checked + .gnav-btn::after{transform:translateY(-7px) rotate(-45deg)}
+    .gnav-toggle:focus-visible + .gnav-btn{outline:2px solid var(--green);outline-offset:2px}
+    nav.gnav{display:none;position:absolute;top:100%;left:0;right:0;background:var(--white);border-top:1px solid var(--line);border-bottom:1px solid var(--line);box-shadow:0 8px 16px rgba(0,0,0,.06)}
+    .gnav-toggle:checked ~ nav.gnav{display:block}
+    nav.gnav ul{flex-direction:column;gap:0;padding:4px 16px;font-size:15px}
+    nav.gnav li{border-bottom:1px solid var(--line)}
+    nav.gnav > ul > li:last-child{border-bottom:0}
+    nav.gnav a,nav.gnav summary{display:block;padding:14px 4px;border:0}
+    nav.gnav .sub{position:static;transform:none;min-width:0;padding:0 0 8px 16px;border:0;box-shadow:none;background:none}
+    nav.gnav .sub li{border:0}
+    nav.gnav .sub a{padding:10px 4px}
     .article-head{padding-top:16px}
     .article-head h1{font-size:22px}
     .article{padding-bottom:72px}
@@ -256,8 +275,10 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <!-- ヘッダー -->
 <header class="site">
   <div class="inner">
+    <input type="checkbox" id="gnav-toggle" class="gnav-toggle" aria-label="メニューを開く" aria-controls="gnav">
+    <label for="gnav-toggle" class="gnav-btn" aria-hidden="true"><span></span></label>
     <a href="/" class="logo"><img src="../../../asset/image/logo-mark.webp" alt="" width="46" height="46"><b>ココロノ庭園</b></a>
-    <nav class="gnav" aria-label="グローバルメニュー">
+    <nav class="gnav" id="gnav" aria-label="グローバルメニュー">
       <ul>
         <li><a href="/">TOP</a></li>
         <li>
