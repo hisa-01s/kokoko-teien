@@ -6,6 +6,16 @@ add_editor_style();
 
 //以下に子テーマ用の関数を書く
 
+//子テーマのstyle.cssを、ファイルの更新日時をバージョン（?ver=）にして読み込む
+//（Cocoon本体の同名関数より先に定義して置き換える。style.cssを更新したとき、
+//  ブラウザに残った古いCSSが使われてヘッダーなどの見た目が崩れないようにする）
+function wp_enqueue_style_theme_child_style(){
+  if (is_child_theme()) {
+    $file = get_stylesheet_directory().'/style.css';
+    wp_enqueue_style( THEME_NAME.'-child-style', CHILD_THEME_STYLE_CSS_URL, array(), file_exists($file) ? filemtime($file) : false );
+  }
+}
+
 //商品ページ（WooCommerce）では関連記事を表示しない
 add_filter('cocoon_part__tmp/related-entries', function($content){
   return is_singular('product') ? '' : $content;
